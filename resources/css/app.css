@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --color-primary: #14489C;
+    --color-primary-hover: #0F3778;
+    --color-navy: #111C2E;
+    --color-bg: #F3F5F7;
+    --color-surface: #FFFFFF;
+    --color-text: #17202B;
+    --color-muted: #556070;
+    --color-border: #D5DAE1;
+    --color-input-border: #7C8796;
+    --color-danger: #B42318;
+    --color-ready-bg: #DDF3E4;
+    --color-ready: #14642F;
+    --color-booked-bg: #FFEDC2;
+    --color-booked: #7A4B00;
+    --color-sold-bg: #E4E7EC;
+    --color-sold: #3F4754;
+    --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Barlow Semi Condensed", "Barlow", sans-serif;
+}
+
+@layer base {
+    html {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-sans);
+    }
+
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
+    *:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    aside *:focus-visible,
+    .sidebar-dark *:focus-visible {
+        outline: 3px solid #FFFFFF;
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #FFFFFF !important;
+    }
+}
